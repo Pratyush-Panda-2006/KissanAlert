@@ -40,6 +40,8 @@ export function compressImage(dataUrl, maxWidth = 600, quality = 0.6) {
           return resolve(dataUrl);
         }
         
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, width, height);
         const compressed = canvas.toDataURL('image/jpeg', quality);
         resolve(compressed);
