@@ -98,6 +98,14 @@ export default function FarmMap() {
     return R * c;
   };
 
+  const formatDistance = (meters) => {
+    if (!meters && meters !== 0) return '';
+    if (meters >= 1000) {
+      return `${(meters / 1000).toFixed(1)} km`;
+    }
+    return `${Math.round(meters)}m`;
+  };
+
   const getClosestWaterSource = (field) => {
     const waterSources = fields.filter(f => f.isWaterSource);
     if (waterSources.length === 0) return null;
@@ -220,7 +228,7 @@ export default function FarmMap() {
                               💧 {t("Nearest Water")}:
                             </p>
                             <p className="text-[10px] font-bold text-ocean">
-                              {closestWS.name} ({Math.round(closestWS.distance)}m)
+                              {closestWS.name} ({formatDistance(closestWS.distance)})
                             </p>
                           </div>
                         )}
@@ -336,7 +344,7 @@ export default function FarmMap() {
                       <p className="text-ocean dark:text-aqua text-[9px] font-bold flex items-center gap-1 mt-0.5">
                         <span>💧</span>
                         <span className="truncate">
-                          {t("Nearest Water")}: {closestWS.name} ({Math.round(closestWS.distance)}m)
+                          {t("Nearest Water")}: {closestWS.name} ({formatDistance(closestWS.distance)})
                         </span>
                       </p>
                     )}
