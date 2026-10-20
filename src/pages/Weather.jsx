@@ -160,7 +160,7 @@ export default function Weather() {
       if (!city) {
         try {
           const pos = await new Promise((resolve, reject) =>
-            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 3000 })
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000, enableHighAccuracy: false })
           );
           lat = pos.coords.latitude;
           lon = pos.coords.longitude;
