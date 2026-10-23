@@ -331,9 +331,17 @@ export default function FarmMap() {
                   <div className="overflow-hidden min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <p className="text-charcoal dark:text-white font-bold text-sm truncate">{field.name}</p>
-                      {field.isWaterSource && (
+                      {field.isWaterSource ? (
                         <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded">
                           {t("Water")}
+                        </span>
+                      ) : (
+                        <span className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                          field.status === 'issue'
+                            ? 'bg-coralRed/10 text-coralRed'
+                            : 'bg-leaf/10 text-leaf'
+                        }`}>
+                          {field.status === 'issue' ? (t("Attention") || "Attention") : (t("Healthy") || "Healthy")}
                         </span>
                       )}
                     </div>
