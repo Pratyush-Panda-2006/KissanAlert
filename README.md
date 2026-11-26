@@ -41,7 +41,7 @@ Agriculture in India and developing nations faces three interconnected crises:
 
 ## ✨ Key Highlights & Innovation
 
-- 🔄 **3-Key Gemini AI Rotation & Failover**: Automatic rotation across 3 Google Gemini API keys with model fallback (`gemini-3.8-flash` prioritized) prevents downtime and quota errors.
+- 🔄 **3-Key Gemini AI Rotation & Failover**: Automatic rotation across 3 Google Gemini API keys with multi-model failover (`gemini-3.5-flash-lite` prioritized for sub-2s responses, cascading to `gemini-flash-lite-latest`, `gemini-3.5-flash`, and `gemini-3.8-flash`) prevents downtime and quota errors.
 - 🌦️ **Dual-Provider Weather Intelligence**: Integrated Google Maps Weather Platform + OpenWeatherMap dual-key failover for hyper-local forecasts and rain-triggered water skip advisories.
 - 🗣️ **Deep Vernacular Odia (ଓଡ଼ିଆ) Localization**: Seamless translation of every UI element, dashboard metric, navigation link, and AI diagnostic report into authentic Odia script (ଓଡ଼ିଆ ଅକ୍ଷର/ଲିପି) with localized remedies.
 - 📷 **Instant Multi-Subject Vision Scanner**: Recognizes crops, fruits, vegetables, and livestock (cows, goats, poultry, etc.). Computes health scores, disease diagnosis, severity, urgency, water stress, and step-by-step first-aid action plans.
@@ -65,7 +65,7 @@ flowchart TD
         Key1["Gemini Key 1"]
         Key2["Gemini Key 2"]
         Key3["Gemini Key 3"]
-        ModelFallback["gemini-3.8-flash -> gemini-2.0-flash"]
+        ModelFallback["gemini-3.5-flash-lite -> gemini-flash-lite-latest -> gemini-3.5-flash -> gemini-3.8-flash"]
     end
     
     subgraph Weather Pipeline
