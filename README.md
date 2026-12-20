@@ -383,6 +383,12 @@ npm run preview
 
 ---
 
+## 👥 Contributors
+- **Pratyush Panda** ([@Pratyush-Panda-2006](https://github.com/Pratyush-Panda-2006))
+- **Aditya Narayan Padhi** ([@AdityaNarayanPadhi](https://github.com/AdityaNarayanPadhi))
+
+---
+
 ## 📄 License
 This project is licensed under the **MIT License**.
 
